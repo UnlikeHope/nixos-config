@@ -64,6 +64,9 @@
   # Laptop input
   services.libinput.enable = true;
   
+  # Allow unfree license packages
+  
+  nixpkgs.config.allowUnfree = true;
   
   # Bash Aliases
   
@@ -127,6 +130,7 @@
     fastfetch
     telegram-desktop
     btop
+    discord
   ];
 
   # Flakes
