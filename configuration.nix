@@ -13,7 +13,26 @@
   # Networking
   networking.hostName = "ocean";
   networking.networkmanager.enable = true;
+   networking.nameservers = [
+    "1.1.1.1#one.one.one.one"
+    "1.0.0.1#one.one.one.one"
+  ];
 
+  networking.networkmanager.dns = "systemd-resolved";
+
+  services.resolved = {
+    enable = true;
+    settings.Resolve = {
+      DNSOverTLS = "true";
+      DNSSEC = "true";
+      Domains = [ "~." ];
+      FallbackDNS = [
+        "1.1.1.1#one.one.one.one"
+        "1.0.0.1#one.one.one.one"
+      ];
+    };
+  };
+  
   # Locale
   time.timeZone = "Asia/Baghdad";
   i18n.defaultLocale = "en_US.UTF-8";
@@ -35,7 +54,20 @@
 
   # Laptop input
   services.libinput.enable = true;
-
+  
+  # git
+   programs.git = {
+   enable = true;
+   config = {
+     init.defaultBranch = "main";
+     user.name = "UnlikeHope";
+     user.email = "ocean@ossh.dev";
+     pull.rebase = true;
+     push.autoSetupRemote = true;
+   };
+ };
+  
+  
   # Intel graphics
   hardware.enableRedistributableFirmware = true;
   hardware.cpu.intel.updateMicrocode = true;
@@ -71,10 +103,10 @@
   # Packages
   environment.systemPackages = with pkgs; [
     firefox
-    git
     vim
     wget
     curl
+    gh
   ];
 
   # Flakes
