@@ -34,6 +34,8 @@
     };
   };
   
+  programs.mtr.enable = true;
+   
   # Locale
   time.timeZone = "Asia/Baghdad";
   i18n.defaultLocale = "en_US.UTF-8";
