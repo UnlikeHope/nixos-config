@@ -46,6 +46,14 @@
     algorithm = "zstd";
     memoryPercent = 50;
   };
+  
+  swapDevices = [
+    {
+      device = "/var/lib/swapfile";
+      size = 4 * 1024; 
+      priority = 0;    
+    }
+  ];
 
   # KDE
   services.xserver.enable = true;
