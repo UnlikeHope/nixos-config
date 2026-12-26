@@ -117,6 +117,7 @@
     gh
     fastfetch
     telegram-desktop
+    btop
   ];
 
   # Flakes
