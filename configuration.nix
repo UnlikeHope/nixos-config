@@ -107,6 +107,7 @@
     wget
     curl
     gh
+    telegram-desktop
   ];
 
   # Flakes
