@@ -107,6 +107,7 @@
     wget
     curl
     gh
+    fastfetch
     telegram-desktop
   ];
 
