@@ -55,6 +55,14 @@
   # Laptop input
   services.libinput.enable = true;
   
+  
+  # Bash Aliases
+  
+    programs.bash.shellAliases = {
+    rebuild = "sudo nixos-rebuild switch";
+    copyconfig = "mkdir -p ~/nixos-config && cp -r /etc/nixos/* ~/nixos-config/";
+  };
+
   # git
    programs.git = {
    enable = true;
