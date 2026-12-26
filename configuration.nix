@@ -131,6 +131,8 @@
     telegram-desktop
     btop
     discord
+    android-tools
+    scrcpy
   ];
 
   # Flakes
