@@ -76,6 +76,9 @@
   
   nixpkgs.config.allowUnfree = true;
   
+  # Tailscale
+  services.tailscale.enable = true;
+ 
   # Bash Aliases
   
     programs.bash.shellAliases = {
