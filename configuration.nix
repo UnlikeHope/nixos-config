@@ -149,6 +149,7 @@
     android-tools
     scrcpy
     dig
+    opencode
   ];
 
   # Flakes
