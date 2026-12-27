@@ -77,7 +77,11 @@
   nixpkgs.config.allowUnfree = true;
   
   # Tailscale
-  services.tailscale.enable = true;
+  services.tailscale = {
+   enable = true;
+   extraSetFlags = [ "--operator=ocean" ];
+
+  };
  
   # Bash Aliases
   
