@@ -141,6 +141,7 @@
     discord
     android-tools
     scrcpy
+    dig
   ];
 
   # Flakes
