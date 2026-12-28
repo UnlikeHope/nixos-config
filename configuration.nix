@@ -158,6 +158,7 @@
     scrcpy
     dig
     opencode
+    nicotine-plus
   ];
 
   # Flakes
