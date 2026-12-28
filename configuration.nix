@@ -10,7 +10,7 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.systemd-boot.configurationLimit = 10;
   boot.kernelPackages = pkgs.linuxPackages_latest;
-
+  
   # Networking
   networking.hostName = "ocean";
   networking.networkmanager.enable = true;
@@ -72,6 +72,14 @@
   # Laptop input
   services.libinput.enable = true;
   
+  # Auto garbage collection
+  
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
+
   # Allow unfree license packages
   
   nixpkgs.config.allowUnfree = true;
