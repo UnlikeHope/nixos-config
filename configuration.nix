@@ -10,15 +10,14 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.systemd-boot.configurationLimit = 10;
   boot.kernelPackages = pkgs.linuxPackages_latest;
-  
+
   # Networking
   networking.hostName = "ocean";
   networking.networkmanager.enable = true;
-   networking.nameservers = [
+  networking.nameservers = [
     "1.1.1.1#one.one.one.one"
     "1.0.0.1#one.one.one.one"
   ];
-
   networking.networkmanager.dns = "systemd-resolved";
 
   services.resolved = {
@@ -33,25 +32,26 @@
       ];
     };
   };
-  
+
   programs.mtr.enable = true;
-   
+
   # Locale
   time.timeZone = "Asia/Baghdad";
   i18n.defaultLocale = "en_US.UTF-8";
   console.keyMap = "us";
-  #Swap
-    zramSwap = {
+
+  # Swap
+  zramSwap = {
     enable = true;
     algorithm = "zstd";
     memoryPercent = 50;
   };
-  
+
   swapDevices = [
     {
       device = "/var/lib/swapfile";
-      size = 4 * 1024; 
-      priority = 0;    
+      size = 4 * 1024;
+      priority = 0;
     }
   ];
 
@@ -65,15 +65,14 @@
   };
 
   services.xserver.xkb = {
-  layout = "us,ara";
-  options = "grp:win_space_toggle";
+    layout = "us,ara";
+    options = "grp:win_space_toggle";
   };
 
   # Laptop input
   services.libinput.enable = true;
-  
+
   # Auto garbage collection
-  
   nix.gc = {
     automatic = true;
     dates = "weekly";
@@ -81,36 +80,32 @@
   };
 
   # Allow unfree license packages
-  
   nixpkgs.config.allowUnfree = true;
-  
+
   # Tailscale
   services.tailscale = {
-   enable = true;
-   extraSetFlags = [ "--operator=ocean" ];
-
+    enable = true;
+    extraSetFlags = [ "--operator=ocean" ];
   };
- 
-  # Bash Aliases
-  
-    programs.bash.shellAliases = {
+
+  # Bash aliases
+  programs.bash.shellAliases = {
     rebuild = "sudo nixos-rebuild switch";
     copyconfig = "mkdir -p ~/nixos-config && cp -r /etc/nixos/* ~/nixos-config/";
   };
 
-  # git
-   programs.git = {
-   enable = true;
-   config = {
-     init.defaultBranch = "main";
-     user.name = "UnlikeHope";
-     user.email = "ocean@ossh.dev";
-     pull.rebase = true;
-     push.autoSetupRemote = true;
-   };
- };
-  
-  
+  # Git
+  programs.git = {
+    enable = true;
+    config = {
+      init.defaultBranch = "main";
+      user.name = "UnlikeHope";
+      user.email = "ocean@ossh.dev";
+      pull.rebase = true;
+      push.autoSetupRemote = true;
+    };
+  };
+
   # Intel graphics
   hardware.enableRedistributableFirmware = true;
   hardware.cpu.intel.updateMicrocode = true;
